@@ -14,8 +14,8 @@ cat > "$A/Contents/Info.plist" <<'P'
 <key>CFBundleName</key><string>AudioFlow</string>
 <key>CFBundleExecutable</key><string>AudioFlow</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>0.4.0</string>
-<key>CFBundleVersion</key><string>4</string>
+<key>CFBundleShortVersionString</key><string>0.4.1</string>
+<key>CFBundleVersion</key><string>5</string>
 <key>LSMinimumSystemVersion</key><string>14.4</string>
 <key>LSUIElement</key><true/>
 <key>NSMicrophoneUsageDescription</key><string>Shares this Mac's microphone with your paired computers.</string>

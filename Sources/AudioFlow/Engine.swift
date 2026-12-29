@@ -13,13 +13,13 @@ final class Engine {
     }
 
     init(host: Bool, io: AudioIO, name: String, mic: Bool, speaker: Bool, manualHost: String = "",
-         statePath: String = Engine.stateURL.path, port: UInt16 = UInt16(FC_PORT), broadcast: Bool = true) {
+         statePath: String = Engine.stateURL.path, port: UInt16 = UInt16(FC_PORT), broadcast: Bool = true, idleSleep: Double = 0) {
         box = .passRetained(Box(io))
         var p = Self.platform
         p.ctx = box.toOpaque()
         raw = name.withCString { n in statePath.withCString { s in manualHost.withCString { h in
             var c = fc_config(role: Int32(host ? FC_HOST : FC_CLIENT), port: port, name: n, state_path: s, manual_host: h,
-                              broadcast: broadcast, mic: mic, speaker: speaker)
+                              broadcast: broadcast, mic: mic, speaker: speaker, idle_sleep_s: idleSleep)
             return fc_start(&c, &p)
         } } }
     }

@@ -48,6 +48,7 @@ typedef struct {
     const char *manual_host; // may be empty
     bool broadcast;         // off in self-tests
     bool mic, speaker;      // initial sharing switches
+    double idle_sleep_s;    // host may sleep after this long without receivers; 0 = 5 minutes
 } fc_config;
 
 typedef struct { uint8_t id[16]; char name[FC_NAME]; bool has_speaker; af_stats speaker; } fc_client_info;
@@ -58,6 +59,7 @@ typedef struct {
     int pair_state;         // on the host, CONFIRM means waiting for the user to click Allow
     int pair_code;          // 0-9999, must match on both sides
     char pair_name[FC_NAME];
+    bool keep_awake;        // the UI should prevent idle sleep
     // host
     int n_clients;
     fc_client_info clients[FC_MAX_CLIENTS];

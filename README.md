@@ -11,7 +11,7 @@ Plug your USB microphone and speakers into one computer. Every other Mac or Wind
 - **Private.** Audio stays on your LAN and is encrypted. No account, no cloud, no recording.
 - **Light.** Native menu bar / tray app, no Electron. About 13 MB of memory just after connecting on an M4 Mac mini.
 - **Stop sharing any time.** The microphone and speakers have separate switches. When both are off, the audio engine is unloaded.
-- **Stays awake while sharing**, and lets the computer sleep again when you stop.
+- **Stays awake only while needed.** Connected computers do not go to sleep. A host with no receivers for 5 minutes may sleep again; sharing stays on, and receivers reconnect once you wake it.
 
 ## How it works
 

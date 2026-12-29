@@ -130,9 +130,9 @@ final class AppModel {
         onChange()
     }
 
-    /// Prevent idle sleep while a host is sharing or a receiver is connected (the display may still sleep)
+    /// Prevent idle sleep while computers are connected; a host waits 5 more minutes (the display may still sleep)
     private func updateAwake() {
-        let need = engine != nil && (role == .host || status?.connected == true)
+        let need = status?.keep_awake == true
         if need, awake == nil {
             var id = IOPMAssertionID(0)
             if IOPMAssertionCreateWithName(kIOPMAssertPreventUserIdleSystemSleep as CFString, IOPMAssertionLevel(kIOPMAssertionLevelOn),

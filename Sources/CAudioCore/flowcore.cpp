@@ -173,6 +173,7 @@ struct fc_engine {
     Pairing pair;
     Sender cap; // host: microphone; receiver: system audio
     double next_tick = 0;
+    double idle_sleep = 300, last_client = now(); // host: when a receiver was last connected
     uint8_t rx[2048], plain[2048], tx[2048];
 
     // host
@@ -555,6 +556,7 @@ struct fc_engine {
         if (pair.state == FC_PAIR_REQUESTING && t - pair.since > (role == FC_HOST ? 5 : 15)) pair_fail(role == FC_HOST ? FC_PAIR_NONE : FC_PAIR_TIMEOUT);
         if (role == FC_HOST) {
             for (size_t i = sessions.size(); i-- > 0;) if (t - sessions[i]->seen > 5) drop(i, false);
+            for (auto &s : sessions) if (s->verified) last_client = t;
             host_mic_update();
             return;
         }
@@ -630,6 +632,7 @@ fc_engine *fc_start(const fc_config *c, const fc_platform *p) {
     e->P = *p; e->role = c->role; e->port = c->port; e->name = c->name; e->path = c->state_path;
     e->manual = c->manual_host ? c->manual_host : ""; e->broadcast = c->broadcast;
     e->share_mic = c->mic; e->share_speaker = c->speaker;
+    if (c->idle_sleep_s > 0) e->idle_sleep = c->idle_sleep_s;
     e->load();
     e->th = std::thread([e] { e->run(); });
     return e;
@@ -678,6 +681,7 @@ void fc_get_status(fc_engine *e, fc_status *o) {
         if (c.has_speaker) c.speaker = af_stream_stats(s->player.p.core);
     }
     bool host = e->role == FC_HOST;
+    o->keep_awake = host ? o->n_clients > 0 || now() - e->last_client < e->idle_sleep : e->connected;
     o->mic_live = host && e->cap.open; o->mic_failed = host && e->cap.failed;
     if (o->mic_live) o->mic_peak = af_capture_take_peak(e->cap.c.core);
     o->connected = e->connected; copy_name(o->host_name, e->host_name); o->rtt_ms = e->rtt * 1000;

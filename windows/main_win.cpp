@@ -72,7 +72,7 @@ static void tick() {
     if (engine) fc_get_status(engine, &st);
     auto now = default_device_ids();
     if (now != devs) { if (engine && !devs.empty()) fc_reopen_audio(engine); devs = now; }
-    bool awake = engine && (role == FC_HOST || st.connected);
+    bool awake = engine && st.keep_awake;
     SetThreadExecutionState(ES_CONTINUOUS | (awake ? ES_SYSTEM_REQUIRED : 0));
     std::wstring s = L"AudioFlow: " + status_text();
     if (s.size() > 127) s.resize(127);

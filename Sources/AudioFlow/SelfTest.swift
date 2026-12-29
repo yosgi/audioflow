@@ -182,8 +182,8 @@ enum SelfTest {
         try? FileManager.default.createDirectory(atPath: d, withIntermediateDirectories: true)
         return d
     }()
-    static func host(_ io: AudioIO, _ port: UInt16) -> Engine {
-        Engine(host: true, io: io, name: "host", mic: true, speaker: true, statePath: "\(dir)/host-\(port)", port: port, broadcast: false)
+    static func host(_ io: AudioIO, _ port: UInt16, idleSleep: Double = 0) -> Engine {
+        Engine(host: true, io: io, name: "host", mic: true, speaker: true, statePath: "\(dir)/host-\(port)", port: port, broadcast: false, idleSleep: idleSleep)
     }
     static func client(_ io: AudioIO, _ name: String, _ port: UInt16, mic: Bool = true, speaker: Bool = true) -> Engine {
         Engine(host: false, io: io, name: name, mic: mic, speaker: speaker, manualHost: "127.0.0.1", statePath: "\(dir)/\(name)", port: port, broadcast: false)
@@ -260,12 +260,18 @@ enum SelfTest {
 
         h = nil
         check(waitFor(5) { !c!.status.connected && cio.sys == nil && hio.mic == nil }, "host quits: receiver disconnects and plays locally again")
-        h = host(hio, 47812)
+        h = host(hio, 47812, idleSleep: 2) // 5 minutes in the app
         check(waitFor(6) { c!.status.has_mic && h!.status.mic_live }, "host restarts: reconnects without pairing again")
+        sleep(3)
+        check(h!.status.keep_awake && c!.status.keep_awake, "connected for longer than the idle limit: both stay awake")
         c = nil
         check(waitFor(2) { h!.status.n_clients == 0 && !h!.status.mic_live }, "receiver quits: host closes the mic")
+        check(h!.status.keep_awake, "receiver just left: host stays awake")
+        sleep(3)
+        check(!h!.status.keep_awake, "no receiver for the idle limit: host may sleep")
         c = client(cio, "C", 47812)
         check(waitFor(5) { c!.status.connected }, "receiver restarts: reconnects without pairing again")
+        check(h!.status.keep_awake, "receiver is back: host stays awake again")
         h!.forget(h!.peers[0].id)
         sleep(1)
         check(!c!.status.connected && h!.status.n_clients == 0 && !h!.status.mic_live, "host removes the pairing: disconnects at once, old key is dead")
