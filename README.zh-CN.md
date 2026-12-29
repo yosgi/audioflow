@@ -17,22 +17,22 @@
 
 ## 安装
 
-目前没有现成的下载包，需要自己[编译](#编译)。App 没有开发者签名，首次打开时系统会要求确认。
+到 [**Releases**](https://github.com/yosgi/audioflow/releases/latest) 下载对应系统的 zip，也可以自己[编译](#编译)。App 没有开发者签名，首次打开时系统会要求确认。
 
 **主机**是插着麦克风和音响的那台，其他都是**接收端**。
 
-### Mac（macOS 14.4 以上）
+### Mac（Apple 芯片，macOS 14.4 以上）
 
 1. **仅接收端：** 运行 `brew install --cask blackhole-2ch` 安装 [BlackHole](https://github.com/ExistentialAudio/BlackHole) 虚拟声卡，然后重启。
-2. 打开 AudioFlow。被拦截时，到“系统设置 → 隐私与安全性”点“仍要打开”。
+2. 解压后把 AudioFlow 移到“应用程序”再打开。被拦截时，到“系统设置 → 隐私与安全性”点“仍要打开”。
 3. 点菜单栏的波形图标，选“主机”或“接收端”。
 4. 接收端找到主机后，在主机上点“允许”。
 5. 在接收端点“设为系统默认麦克风”，或在各个 App 里选 `BlackHole 2ch`。
 
-### Windows（10 或 11）
+### Windows（10 或 11，64 位）
 
 1. **仅接收端：** 以管理员身份安装 [VB-CABLE](https://vb-audio.com/Cable/)，然后重启。
-2. 运行 `AudioFlow.exe`。出现 SmartScreen 时点“更多信息 → 仍要运行”。
+2. 解压后运行 `AudioFlow.exe`。出现 SmartScreen 时点“更多信息 → 仍要运行”。
 3. 程序没有窗口。点任务栏右下角的 AudioFlow 图标（可能在“^”里），选角色。
 4. 在主机上点“允许”。
 5. 在 Discord、游戏等软件里，**输入**选 `CABLE Output`；**输出**保持原来的音响，不要选 `CABLE Input`。

@@ -28,20 +28,20 @@ Plug your USB microphone and speakers into one computer. Every other Mac or Wind
 
 ## Set up
 
-There are no prebuilt downloads yet; see [Build](#build). The app is not signed with a developer certificate, so the system asks for confirmation the first time you open it.
+Download the zip for your system from [**Releases**](https://github.com/yosgi/audioflow/releases/latest), or [build it yourself](#build). The apps are not signed with a developer certificate, so the system asks for confirmation the first time you open them.
 
-### Mac (macOS 14.4 or later)
+### Mac (Apple silicon, macOS 14.4 or later)
 
 1. **Receivers only:** install the [BlackHole](https://github.com/ExistentialAudio/BlackHole) virtual audio driver with `brew install --cask blackhole-2ch`, then restart.
-2. Open AudioFlow. If macOS blocks it, go to **System Settings → Privacy & Security** and click **Open Anyway**.
+2. Unzip, move AudioFlow to Applications and open it. If macOS blocks it, go to **System Settings → Privacy & Security** and click **Open Anyway**.
 3. Click the waveform icon in the menu bar and choose **Host** or **Receiver**.
 4. When a receiver finds the host, click **Allow** on the host.
 5. On the receiver, choose **Make It the Default Microphone**, or pick `BlackHole 2ch` in each app.
 
-### Windows (10 or 11)
+### Windows (10 or 11, 64-bit)
 
 1. **Receivers only:** install [VB-CABLE](https://vb-audio.com/Cable/) (run the installer as administrator), then restart.
-2. Run `AudioFlow.exe`. If SmartScreen appears, choose **More info → Run anyway**.
+2. Unzip and run `AudioFlow.exe`. If SmartScreen appears, choose **More info → Run anyway**.
 3. There is no window. Click the AudioFlow icon in the taskbar corner (it may be under **^**) and choose **Receiver** or **Host**.
 4. Click **Allow** on the host.
 5. In Discord, your game and so on, set the **input** to `CABLE Output`. Keep your normal speakers as the **output**, not `CABLE Input`.
